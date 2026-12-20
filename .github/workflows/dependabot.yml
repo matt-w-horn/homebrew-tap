@@ -47,7 +47,7 @@ jobs:
           persist-credentials: false
       - id: files
         run: |
-          if git diff --name-only HEAD^1 HEAD | grep -q '^\.github/workflows/'; then
+          if grep -q '^\.github/workflows/' < <(git diff --name-only HEAD^1 HEAD); then
             echo "workflows=true" >> "$GITHUB_OUTPUT"
           else
             echo "workflows=false" >> "$GITHUB_OUTPUT"
